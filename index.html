@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>LuxeTravel AI - Premium Concierge</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00674b",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221c10",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for chat area */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Pulse animation for typing indicator */
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 0.4;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        .animate-pulse-dot {
+            animation: pulse-dot 1.4s infinite ease-in-out both;
+        }
+
+        .delay-100 {
+            animation-delay: 0.16s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.32s;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181611] antialiased">
+    <!-- Main Wrapper with Background Image -->
+    <div class="relative min-h-screen w-full overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/60 z-10"></div>
+            <img alt="A stunning aerial view of a tropical beach with turquoise water and lush green islands"
+                class="h-full w-full object-cover"
+                data-alt="A stunning aerial view of a tropical beach with turquoise water and lush green islands"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIRt_nPYkaJ8-LWKuwQ9zovWZNYsA-dUzUJ-NaIDnQQGO2AZof1yD9sM_YJfXswvGl1U10AGyYPPbD5A62gBkfFCU-10OY4S-Hjn92IR4LupOO2JnS6iTUM-aUSILr6FY04pSq-yUjhDfkjWWOIuePf5YIazj0hbGSj3082edkFaYPtmf9LifBy_cQgxXtgsErJ8KcokEMOE6vlXEjmoYD8K6yLJqysTpr9AfNGQ-fDgtagUYyl2bEqmpEHUsLro2vbasJLEQY25cP" />
+        </div>
+        <!-- Content Layer -->
+        <div class="relative z-10 flex flex-col h-full min-h-screen">
+            <!-- Navbar -->
+            <header class="w-full border-b border-white/10 bg-white/5 backdrop-blur-md">
+                <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
+                    <div class="flex items-center gap-3">
+                        <img src="assets/logo.png" alt="Empirical Tours Logo" class="h-10 w-auto">
+                        <span class="text-xl font-bold tracking-tight text-white">LuxeTravel AI</span>
+                    </div>
+                    <nav class="hidden md:flex items-center gap-8">
+                        <a class="text-sm font-medium text-white/90 hover:text-primary transition-colors"
+                            href="#">Destinations</a>
+                        <a class="text-sm font-medium text-white/90 hover:text-primary transition-colors"
+                            href="#">Concierge</a>
+                        <a class="text-sm font-medium text-white/90 hover:text-primary transition-colors" href="#">About
+                            Us</a>
+                        <a class="text-sm font-medium text-white/90 hover:text-primary transition-colors"
+                            href="#">Pricing</a>
+                    </nav>
+                    <div class="flex items-center gap-4">
+                        <button
+                            class="hidden md:flex text-sm font-bold text-white hover:text-primary transition-colors">
+                            Sign In
+                        </button>
+                        <button
+                            class="flex h-10 items-center justify-center rounded-lg bg-white px-5 text-sm font-bold text-[#181611] hover:bg-primary transition-colors">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <!-- Hero Content -->
+            <main class="flex-1 flex items-center justify-center px-6 py-20">
+                <div class="mx-auto max-w-4xl text-center">
+                    <div
+                        class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 backdrop-blur-sm mb-8">
+                        <span class="flex h-2 w-2 rounded-full bg-primary"></span>
+                        <span class="text-sm font-medium text-white">AI-Powered Itineraries Live Now</span>
+                    </div>
+                    <h1
+                        class="mb-6 text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl drop-shadow-lg">
+                        Your Journey, Curated <br class="hidden sm:block" /> by Intelligence.
+                    </h1>
+                    <p class="mx-auto mb-10 max-w-2xl text-lg font-medium text-white/90 sm:text-xl drop-shadow-md">
+                        Experience the world's most breathtaking destinations with a personalized itinerary built just
+                        for you. From hidden gems to luxury stays, let AI guide your way.
+                    </p>
+                    <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                        <button
+                            class="flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-primary px-8 text-base font-bold text-[#181611] transition-transform hover:scale-105 shadow-lg shadow-primary/25">
+                            Start Planning
+                            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                        </button>
+                        <button
+                            class="flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-white/10 backdrop-blur-md px-8 text-base font-bold text-white hover:bg-white/20 transition-all border border-white/20">
+                            <span class="material-symbols-outlined text-[20px]">play_circle</span>
+                            Watch Demo
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <!-- Chat Widget (Floating) -->
+        <script src="static/widget_luxe.js"></script>
+    </div>
+</body>
+
+</html>
